@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-ink: #222038;
+  --color-ink-soft: #3b384f;
+  --color-ink-muted: #6d6880;
+  --color-ink-subtle: #9691a6;
+  --color-lavender-canvas: #f4f2f8;
+  --color-lavender-hero: #ddd7ef;
+  --color-lavender-stripe: rgba(169, 159, 206, 0.24);
+  --color-ivory: #fdfcfa;
+  --color-border-soft: #e6e2ee;
+  --color-border-input: #dad6e4;
+  --color-mint-fob: #b9ded1;
+  --color-mint-deep: #6b9e8f;
+  --color-tape: rgba(242, 229, 180, 0.78);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-lavender-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-lavender-canvas);
+  }
+}
+
+.hero-pinstripe {
+  background-color: var(--color-lavender-hero);
+  background-image: linear-gradient(
+      to right,
+      rgba(221, 215, 239, 0.92) 0%,
+      rgba(221, 215, 239, 0.72) 42%,
+      rgba(221, 215, 239, 0) 70%
+    ),
+    repeating-linear-gradient(
+      to right,
+      transparent 0px,
+      transparent 9px,
+      rgba(155, 145, 194, 0.26) 9px,
+      rgba(155, 145, 194, 0.26) 11px
+    );
+}
+
+.tape-strip {
+  background: linear-gradient(
+    90deg,
+    rgba(241, 229, 182, 0.68) 0%,
+    rgba(246, 235, 191, 0.86) 20%,
+    rgba(243, 231, 185, 0.82) 82%,
+    rgba(239, 226, 178, 0.66) 100%
+  );
+  box-shadow: 0 1px 2px rgba(34, 32, 56, 0.06);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-serif-soft {
+  font-family: var(--font-serif);
+  font-variation-settings: "SOFT" 50, "WONK" 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes gentleFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-gentle-in {
+  animation: gentleFadeUp 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
